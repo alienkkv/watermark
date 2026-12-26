@@ -23,7 +23,7 @@ details{margin-top:18px}summary{display:flex;align-items:center;gap:10px;cursor:
 let originalBytes=0,revision=0,busy=false;
 const $=s=>document.querySelector(s),id=s=>$('#'+s),c=$('canvas'),ctx=c.getContext('2d'),words=id('words'),file=id('file'),stage=id('stage'),save=id('save'),msg=id('msg');
 let src=null,single=false,color,dx=0,dy=0,drag,version=0;
-const ranges=[['不透明度',5,100,30,'%'],['字号',1,9,3,'%'],['旋转角度',-90,90,-30,'°'],['行间距',1,25,9,'%']];
+const ranges=[['不透明度',5,100,22,'%'],['字号',1,9,2,'%'],['旋转角度',-90,90,-19,'°'],['行间距',1,25,10,'%']];
 ranges.forEach(([name,min,max,v,u],i)=>id('ranges').insertAdjacentHTML('beforeend','<div><label class="row" for="r'+i+'">'+name+'<output></output></label><input type="range" id="r'+i+'" min="'+min+'" max="'+max+'" value="'+v+'"></div>'));
 const sliders=[...document.querySelectorAll('[type=range]')],modes=[...document.querySelectorAll('.seg button')];
 function choose(el,val){color=val;for(let b of id('colors').children)b.setAttribute('aria-pressed',b===el);draw()}
